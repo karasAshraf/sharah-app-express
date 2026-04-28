@@ -105,8 +105,6 @@ const user=  await usersModel.findOneAndUpdate({_id:req.user.id},{$set:req.body,
 
  return user?successfullrespons({res,data:{user}}):next(new Error ("In_vaild user account",{cause:404}))
 
-
-
 })
 
 

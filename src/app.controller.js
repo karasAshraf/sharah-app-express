@@ -11,7 +11,7 @@ import {globalErrorHandling} from './utils/reponse.js';
 import morgan from "morgan";
 import { rateLimit } from 'express-rate-limit'
 import helmet from "helmet";
-//import cors from "cors"
+import cors from "cors"
 const limiter =rateLimit({
   windowMs:15*60*1000,
   limit:100,
@@ -20,9 +20,10 @@ legacyHeaders:false
 const bootstrap = async()=>{
 
 
-
-
 const app = express()
+
+
+
 const port = process.env.PORT
 
 // var whitelist = process.env.ORIGINS.split(",") ||[]
@@ -37,6 +38,7 @@ const port = process.env.PORT
 // }
 // //deplement frontend with Backend
 // app.use(cors(corsOptions))
+app.use(cors())
 app.use(helmet())
 app.use(limiter) //the all lavele application
 app.use(morgan("common"))

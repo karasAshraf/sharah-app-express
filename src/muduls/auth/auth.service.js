@@ -96,7 +96,7 @@ export const signup = asyncHandler(async (req, res, next) => {
         return next(new Error("email already exists"))
       
     }
-    const hashPassword = await hashing({plainTaxt:password,SALT_ROUNTS :process.env.SALT_ROUNTS});
+    const hashPassword = await hashing({plainTaxt:password,SALT_RprocessOUNTS:env.SALT_ROUNTS});
 
 
     const incyptphone = await encryption({plainTaxt:phone, securet :process.env.incrypt_secret})
